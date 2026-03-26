@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Before &amp; After Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Before &amp; After Transformation Builder</p>
+        <h1>Upload two photos and export<br />a polished transformation composite.</h1>
+        <p class="hero-copy">
+          Drop in a before image and an after image, fine-tune the layout, and
+          download a high-resolution PNG ready for social posts or client proofing.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <aside class="controls-panel">
+          <div class="panel-block">
+            <h2>Images</h2>
+            <label class="upload-card" for="before-input">
+              <span class="upload-title">Before</span>
+              <span class="upload-copy">Choose or drop your starting image.</span>
+              <input id="before-input" type="file" accept="image/*" />
+            </label>
+            <label class="upload-card" for="after-input">
+              <span class="upload-title">After</span>
+              <span class="upload-copy">Choose or drop your finished image.</span>
+              <input id="after-input" type="file" accept="image/*" />
+            </label>
+          </div>
+
+          <div class="panel-block">
+            <h2>Layout</h2>
+            <div class="field-group">
+              <label for="orientation">Arrangement</label>
+              <select id="orientation">
+                <option value="horizontal">Side by side</option>
+                <option value="vertical">Top and bottom</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="output-size">Format</label>
+              <select id="output-size">
+                <option value="square">Square (1:1)</option>
+                <option value="portrait">Portrait (4:5)</option>
+                <option value="landscape">Landscape (16:9)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="divider-width">Divider Width</label>
+              <input id="divider-width" type="range" min="0" max="24" value="4" />
+              <span class="field-value" data-value-for="divider-width">4 px</span>
+            </div>
+            <div class="field-group">
+              <label for="split-position">Split Position</label>
+              <input id="split-position" type="range" min="25" max="75" value="50" step="1" />
+              <span class="field-value" data-value-for="split-position">50%</span>
+            </div>
+            <div class="field-group">
+              <label for="padding">Outer Padding</label>
+              <input id="padding" type="range" min="0" max="80" value="28" />
+              <span class="field-value" data-value-for="padding">28 px</span>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <h2>Labels</h2>
+            <div class="field-row">
+              <label class="toggle">
+                <input id="show-labels" type="checkbox" checked />
+                <span>Show labels</span>
+              </label>
+            </div>
+            <div class="field-group">
+              <label for="before-label">Before Label</label>
+              <input id="before-label" type="text" value="Before" maxlength="20" />
+            </div>
+            <div class="field-group">
+              <label for="after-label">After Label</label>
+              <input id="after-label" type="text" value="After" maxlength="20" />
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <h2>Image Framing</h2>
+            <div class="field-group">
+              <label for="active-image">Drag Target</label>
+              <select id="active-image">
+                <option value="before">Before image</option>
+                <option value="after">After image</option>
+              </select>
+            </div>
+
+            <div class="framing-grid">
+              <div class="framing-card">
+                <h3>Before</h3>
+                <div class="field-group">
+                  <label for="before-zoom">Zoom</label>
+                  <input id="before-zoom" type="range" min="1" max="2.5" value="1" step="0.01" />
+                  <span class="field-value" data-value-for="before-zoom">1.00x</span>
+                </div>
+                <div class="field-group">
+                  <label for="before-offset-x">Horizontal Position</label>
+                  <input id="before-offset-x" type="range" min="-100" max="100" value="0" step="1" />
+                  <span class="field-value" data-value-for="before-offset-x">0%</span>
+                </div>
+                <div class="field-group">
+                  <label for="before-offset-y">Vertical Position</label>
+                  <input id="before-offset-y" type="range" min="-100" max="100" value="0" step="1" />
+                  <span class="field-value" data-value-for="before-offset-y">0%</span>
+                </div>
+              </div>
+
+              <div class="framing-card">
+                <h3>After</h3>
+                <div class="field-group">
+                  <label for="after-zoom">Zoom</label>
+                  <input id="after-zoom" type="range" min="1" max="2.5" value="1" step="0.01" />
+                  <span class="field-value" data-value-for="after-zoom">1.00x</span>
+                </div>
+                <div class="field-group">
+                  <label for="after-offset-x">Horizontal Position</label>
+                  <input id="after-offset-x" type="range" min="-100" max="100" value="0" step="1" />
+                  <span class="field-value" data-value-for="after-offset-x">0%</span>
+                </div>
+                <div class="field-group">
+                  <label for="after-offset-y">Vertical Position</label>
+                  <input id="after-offset-y" type="range" min="-100" max="100" value="0" step="1" />
+                  <span class="field-value" data-value-for="after-offset-y">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <button id="reset-button" type="button" class="secondary-button">
+                Reset layout
+              </button>
+            </div>
+            <div class="field-row">
+              <button id="reset-framing-button" type="button" class="secondary-button">
+                Reset image framing
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <section class="preview-panel">
+          <div class="preview-header">
+            <div>
+              <p class="preview-kicker">Live Preview</p>
+              <h2>Composite Canvas</h2>
+            </div>
+            <button id="download-button" type="button" class="primary-button" disabled>
+              Download PNG
+            </button>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="preview-canvas" width="1400" height="1400"></canvas>
+            <div id="empty-state" class="empty-state">
+              <p>Upload both images to generate the transformation.</p>
+            </div>
+          </div>
+
+          <div class="tips">
+            <p>Tips</p>
+            <ul>
+              <li>Use photos with similar head position for the cleanest result.</li>
+              <li>Drag the divider line to give more room to the portrait or landscape side.</li>
+              <li>Drag directly inside either image to reframe it, or use Drag Target plus the sliders.</li>
+              <li>Downloaded exports match the selected format and layout.</li>
+            </ul>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
